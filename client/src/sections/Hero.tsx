@@ -48,7 +48,8 @@ const Hero = () => {
                 Professional Drywall Repair & Wall Restoration
               </h1>
               <p className="text-lg text-muted font-medium max-w-lg leading-relaxed animate-in slide-in-from-bottom duration-700 delay-100">
-                Drywall patching, crack repair, wall restoration, and painting for residential and commercial properties.
+                Drywall patching, crack repair, wall restoration, and painting
+                for residential and commercial properties.
               </p>
             </div>
             <div className="slide-in-from-bottom animate-in duration-700 delay-300">
@@ -61,17 +62,6 @@ const Hero = () => {
                   <ArrowRight className="w-4 h-4 sm:h-5 sm:w-5 group-hover:translate-x-1 transition-transform duration-300" />
                 </Button>
               </a>
-            </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-[.9fr_1fr] gap-1 text-muted roboto text-lg lg:text-xl font-semibold space-y-2 xl:space-y-4 animate-in slide-in-from-bottom duration-700 delay-400">
-              {features.map(({ text, icon: Icon }, index) => (
-                <div
-                  key={text}
-                  className={`flex items-center gap-2 ${index === 2 ? "xl:col-span-2" : ""}`}
-                >
-                  <Icon className="w-7 h-7 text-[#4D2C24]" />
-                  <p>{text}</p>
-                </div>
-              ))}
             </div>
           </div>
           <div className="hidden lg:block relative slide-in-from-right animate-in duration-700 delay-500">
