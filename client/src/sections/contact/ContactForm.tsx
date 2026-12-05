@@ -10,6 +10,7 @@ import {
 import { ImagePlus, X } from "lucide-react"
 import Button from "../../components/Button"
 import FormField from "./FormField"
+import { supabase } from "../../lib/supabase"
 
 type Input = {
   id: string
@@ -83,6 +84,9 @@ const isSameFile = (a: File, b: File) =>
 
 const ContactForm = () => {
   const [photos, setPhotos] = useState<File[]>([])
+  const [status, setStatus] = useState<
+    "idle" | "submitting" | "success" | "error"
+  >("idle")
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   const previewUrls = useMemo(
@@ -114,8 +118,48 @@ const ContactForm = () => {
     updatePhotos(photos.filter((_, i) => i !== index))
   }
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    const form = e.currentTarget
+    const data = new FormData(form)
+    const field = (name: string) => String(data.get(name) ?? "").trim()
+
+    setStatus("submitting")
+    try {
+      const requestId = crypto.randomUUID()
+      const photoPaths = await Promise.all(
+        photos.map(async (photo, index) => {
+          const ext = photo.name.split(".").pop() ?? "jpg"
+          const path = `${requestId}/${index + 1}.${ext}`
+          const { error } = await supabase.storage
+            .from("estimate-photos")
+            .upload(path, photo, { contentType: photo.type })
+          if (error) throw error
+          return path
+        }),
+      )
+
+      const { error } = await supabase.from("estimate_requests").insert({
+        id: requestId,
+        first_name: field("firstName"),
+        last_name: field("lastName"),
+        email: field("email"),
+        mobile: field("mobile"),
+        address: field("address"),
+        city: field("city"),
+        zip: field("zip"),
+        description: field("description"),
+        photo_paths: photoPaths,
+      })
+      if (error) throw error
+
+      form.reset()
+      updatePhotos([])
+      setStatus("success")
+    } catch (err) {
+      console.error(err)
+      setStatus("error")
+    }
   }
 
   return (
@@ -208,9 +252,23 @@ const ContactForm = () => {
           />
         </label>
       </FormField>
-      <Button type="submit" className="w-full">
-        Submit
+      <Button
+        type="submit"
+        className="w-full"
+        disabled={status === "submitting"}
+      >
+        {status === "submitting" ? "Submitting..." : "Submit"}
       </Button>
+      {status === "success" && (
+        <p role="status" className="text-sm font-medium text-green-700">
+          Thanks! Your request was sent. We'll be in touch soon.
+        </p>
+      )}
+      {status === "error" && (
+        <p role="alert" className="text-sm font-medium text-red-700">
+          Something went wrong sending your request. Please try again.
+        </p>
+      )}
     </form>
   )
 }

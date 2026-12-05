@@ -45,7 +45,7 @@ const Hero = () => {
           <div className="space-y-8">
             <div className="space-y-4">
               <h1 className="text-5xl lg:text-6xl font-bold leading-tight animate-in slide-in-from-bottom duration-700">
-                Flawless Walls, From Repair to Final Coat
+                Professional Drywall Repair & Wall Restoration
               </h1>
               <p className="text-lg text-muted font-medium max-w-lg leading-relaxed animate-in slide-in-from-bottom duration-700 delay-100">
                 Drywall patching, crack repair, wall restoration, and painting for residential and commercial properties.
