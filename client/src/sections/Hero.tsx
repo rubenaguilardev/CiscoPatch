@@ -1,33 +1,7 @@
-import {
-  ArrowRight,
-  BroomSparkles,
-  ChevronsRight,
-  MapPin,
-  type LucideIcon,
-} from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import heroImg from "../assets/hero/hero-img.avif"
 import Button from "../components/Button"
 import heroBg from "../assets/hero/hero-bg.avif"
-
-type feature = {
-  text: string
-  icon: LucideIcon
-}
-
-const features: feature[] = [
-  {
-    text: "Fast & Reliable Service ",
-    icon: ChevronsRight,
-  },
-  {
-    text: "Clean Worksite, Every Job",
-    icon: BroomSparkles,
-  },
-  {
-    text: "Serving Inland Empire & LA County",
-    icon: MapPin,
-  },
-]
 
 const Hero = () => {
   return (
