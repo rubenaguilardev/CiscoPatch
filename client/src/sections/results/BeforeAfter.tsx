@@ -25,7 +25,7 @@ const BeforeAfter = ({
       className={`relative overflow-hidden rounded-2xl shadow-xl ${className}`}
     >
       <ReactCompareSlider
-        className="aspect-square md:aspect-video bg-black"
+        className="aspect-4/5 md:aspect-video bg-black"
         itemOne={
           <div className="relative h-full w-full">
             <ReactCompareSliderImage src={before} alt={`${alt}, before`} />

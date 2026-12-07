@@ -52,7 +52,7 @@ const Gallery = () => {
               src={src}
               alt={`Completed drywall repair ${index + 1}`}
               loading="lazy"
-              className="w-full aspect-4/3 object-cover rounded-2xl"
+              className="w-full aspect-square sm:aspect-4/3 object-cover rounded-2xl"
             />
           </SwiperSlide>
         ))}
