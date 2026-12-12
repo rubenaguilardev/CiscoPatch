@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react"
 import { Navigate, Route, Routes } from "react-router-dom"
 import Navbar from "./sections/Navbar"
 import Hero from "./sections/Hero"
@@ -7,7 +8,8 @@ import Faq from "./sections/faq/Faq"
 import Results from "./sections/results/Results"
 import Contact from "./sections/contact/Contact"
 import Footer from "./sections/Footer"
-import Admin from "./pages/Admin"
+
+const Admin = lazy(() => import("./pages/Admin"))
 
 const Home = () => {
   return (
@@ -30,7 +32,14 @@ const App = () => {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
-      <Route path="/admin" element={<Admin />} />
+      <Route
+        path="/admin"
+        element={
+          <Suspense fallback={null}>
+            <Admin />
+          </Suspense>
+        }
+      />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )
