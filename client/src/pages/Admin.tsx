@@ -316,8 +316,8 @@ const Admin = () => {
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl p-2 sm:p-4">
-            <div className="hidden md:grid md:grid-cols-[36px_1.5fr_120px_1fr_130px_115px] gap-4 items-center px-4 pb-3.5 mb-2 border-b border-dashed border-neutral-200 text-xs font-medium text-muted">
+          <div className="bg-white rounded-2xl overflow-hidden">
+            <div className="hidden md:grid md:grid-cols-[36px_1.5fr_120px_1fr_130px_115px] gap-4 items-center px-5 sm:px-6 py-4 border-b border-dashed border-neutral-200 text-xs font-medium text-muted">
               <button
                 type="button"
                 onClick={toggleAllChecks}
@@ -347,7 +347,7 @@ const Admin = () => {
                 </p>
               </div>
             ) : (
-              <ul className="space-y-1.5">
+              <ul>
                 {filteredRequests.map((req, index) => {
                   const fullName = `${req.first_name} ${req.last_name}`
                   const isOpen = selectedRequest?.id === req.id
@@ -366,10 +366,10 @@ const Admin = () => {
                             setSelectedRequest(req)
                           }
                         }}
-                        className={`group w-full text-left px-4 py-3.5 rounded-2xl transition-all cursor-pointer grid grid-cols-1 md:grid-cols-[36px_1.5fr_120px_1fr_130px_115px] gap-2 md:gap-4 items-center ${
+                        className={`group w-full text-left px-5 sm:px-6 py-4 transition-colors cursor-pointer grid grid-cols-1 md:grid-cols-[36px_1.5fr_120px_1fr_130px_115px] gap-2 md:gap-4 items-center ${
                           isOpen
-                            ? "bg-primary text-white shadow-md shadow-primary/25"
-                            : `${isAlternate ? "bg-[#F3F3F3]" : "bg-white"} text-foreground hover:bg-primary hover:text-white hover:shadow-md hover:shadow-primary/25`
+                            ? "bg-primary text-white"
+                            : `${isAlternate ? "bg-[#F3F3F3]" : "bg-white"} text-foreground hover:bg-primary hover:text-white`
                         }`}
                       >
                         <div className="hidden md:flex items-center">
