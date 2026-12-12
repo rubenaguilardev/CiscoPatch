@@ -140,6 +140,21 @@ const Admin = () => {
     useState<EstimateRequest | null>(null)
 
   useEffect(() => {
+    const previousTitle = document.title
+    document.title = "Admin | CiscoPatch"
+
+    const meta = document.createElement("meta")
+    meta.name = "robots"
+    meta.content = "noindex, nofollow"
+    document.head.appendChild(meta)
+
+    return () => {
+      document.title = previousTitle
+      document.head.removeChild(meta)
+    }
+  }, [])
+
+  useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50)
     }
