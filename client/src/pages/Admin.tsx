@@ -348,10 +348,11 @@ const Admin = () => {
               </div>
             ) : (
               <ul className="space-y-1.5">
-                {filteredRequests.map((req) => {
+                {filteredRequests.map((req, index) => {
                   const fullName = `${req.first_name} ${req.last_name}`
                   const isOpen = selectedRequest?.id === req.id
                   const isChecked = checkedIds.includes(req.id)
+                  const isAlternate = index % 2 === 1
 
                   return (
                     <li key={req.id}>
@@ -368,7 +369,7 @@ const Admin = () => {
                         className={`group w-full text-left px-4 py-3.5 rounded-2xl transition-all cursor-pointer grid grid-cols-1 md:grid-cols-[36px_1.5fr_120px_1fr_130px_115px] gap-2 md:gap-4 items-center ${
                           isOpen
                             ? "bg-primary text-white shadow-md shadow-primary/25"
-                            : "text-foreground hover:bg-primary hover:text-white hover:shadow-md hover:shadow-primary/25"
+                            : `${isAlternate ? "bg-[#F3F3F3]" : "bg-white"} text-foreground hover:bg-primary hover:text-white hover:shadow-md hover:shadow-primary/25`
                         }`}
                       >
                         <div className="hidden md:flex items-center">
@@ -413,7 +414,7 @@ const Admin = () => {
                             className={`font-mono text-xs px-2.5 py-1 rounded-full transition-colors ${
                               isOpen
                                 ? "bg-white/15 text-white"
-                                : "bg-neutral-100 text-muted group-hover:bg-white/15 group-hover:text-white"
+                                : `${isAlternate ? "bg-white" : "bg-[#F3F3F3]"} text-muted group-hover:bg-white/15 group-hover:text-white`
                             }`}
                           >
                             {formatShortId(req.id)}
@@ -456,7 +457,7 @@ const Admin = () => {
                                 ? "bg-white text-foreground"
                                 : req.photo_paths.length > 0
                                   ? "bg-primary/10 text-primary group-hover:bg-white group-hover:text-foreground"
-                                  : "bg-neutral-100 text-muted group-hover:bg-white group-hover:text-foreground"
+                                  : `${isAlternate ? "bg-white" : "bg-[#F3F3F3]"} text-muted group-hover:bg-white group-hover:text-foreground`
                             }`}
                           >
                             <span
