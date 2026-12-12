@@ -13,7 +13,6 @@ import {
   X,
 } from "lucide-react"
 import logo from "../assets/header/logo.png"
-import Button from "../components/Button"
 
 export type EstimateRequest = {
   id: string
@@ -233,10 +232,6 @@ const Admin = () => {
               </span>
             </Link>
           </div>
-
-          <Link to="/">
-            <Button size="sm">Back to Main</Button>
-          </Link>
         </nav>
       </header>
 
