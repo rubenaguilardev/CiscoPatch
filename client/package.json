@@ -10,15 +10,16 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.120.0",
-    "lucide-react": "^1.46.0",
-    "react": "^19.2.4",
+    "@supabase/supabase-js": "^2.121.0",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
     "react-compare-slider": "^4.0.0",
-    "react-dom": "^19.2.4",
-    "react-router-dom": "^7.18.7",
-    "swiper": "^14.2.0"
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "swiper": "^14.5.0"
   },
   "devDependencies": {
+<<<<<<< HEAD
     "@eslint/js": "^9.39.4",
     "@tailwindcss/vite": "^4.3.0",
     "@types/node": "^24.12.2",
@@ -34,5 +35,21 @@
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "typescript-eslint": "^8.58.0",
     "vite": "^8.0.4"
+=======
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.1",
+    "prettier": "3.10.3",
+    "typescript": "~7.1.2",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.5"
+>>>>>>> 0a8acee49ff1599bfe9add3102de75d32a1adc0b
   }
 }
